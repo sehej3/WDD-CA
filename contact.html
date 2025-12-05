@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Contact page</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="style.css"/>
+  </head>
+  <body>
+	<nav class="navbar navbar-expand-lg bg-body-tertiary">
+	  <div class="container-fluid">
+		<a class="navbar-brand" href="index.html">Home Page</a>
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+		  <span class="navbar-toggler-icon"></span>
+		</button>
+		<div class="collapse navbar-collapse" id="navbarNavDropdown">
+		  <ul class="navbar-nav">
+			<li class="nav-item dropdown-industry">
+			  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+				Industry
+			  </a>
+			  <ul class="dropdown-menu">
+				<li><a class="dropdown-item" href="IndustManufacturing.html">Clean Manufacturing</a></li>
+				<li><a class="dropdown-item" href="IndustRevolution.html">Fourth Industrial Revolution</a></li>
+			  </ul>
+			</li>
+			<li class="nav-item dropdown-innovation">
+			  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+				Innovation
+			  </a>
+			  <ul class="dropdown-menu">
+				<li><a class="dropdown-item" href="InnovationCaseStudies.html">Case Studies</a></li>
+				<li><a class="dropdown-item" href="InnovationGreenTech.html">Improvement of Green Technologies</a></li>
+			  </ul>
+			</li>
+			<li class="nav-item dropdown-infrastructure">
+			  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+				Infrastructure
+			  </a>
+			  <ul class="dropdown-menu">
+				<li><a class="dropdown-item" href="efc-page.html">Eco-Friendly Construction</a></li>
+				<li><a class="dropdown-item" href="up-page.html">Urban Planning</a></li>
+			  </ul>
+			</li>
+			<li class="nav-item">
+			  <a class="nav-link active" aria-current="page" href="contact.html">Contact</a>
+			</li>
+		  </ul>
+		</div>
+	  </div>
+	</nav>
+	<h1> Contact Us </h1>
+	<div class="section1">
+		<img src="contact-us-SM.jpg" alt="placeholder image" class="placeholderImage1"> 
+		<p class="para1">
+		If you have any remaining concerns regarding SDG-9, or want to learn more about it, you can find additional information on <a href="https://sustainabledevelopment.un.org/content/dsd/dsd/dsd_index.shtml" target="_blank" >The Division for Sustainable Development (DSD)</a> page.
+		<br>
+		<br>
+		Additionaly here's the address for the Division for Sustainable Development Building
+		<br>
+		<br>
+		Division for Sustainable Development
+		<br>
+		Department of Economic and Social Affairs
+		<br>
+		Two United Nations Plaza, Room DC2-2220
+		<br>
+		New York, NY 10017, USA
+		<br>
+		Fax: + 1 212 963 4260
+		</p>
+	</div>
+
+	<div id="questionnaire">
+			
+		<h2>Please reach out to us if you have any questions</h2>
+			
+			<label>your name</label><br>
+			<input onkeyup="validateData();" id="userName" type="text" required><br>
+			<label>your email</label><br>
+			<input onkeyup="validateData();" id="email" type="email" required><br>
+			<label>your question</label><br>
+			<textarea onkeyup="validateData();" id="question" type="text" rows="4" cols="50" required></textarea><br>
+			<button id="myBtn" onclick="authenticateUser()" disabled>log in</button>
+			
+		</div>
+
+		<div id="success">
+			<p id="message"></p>
+			<button onclick="logout()">log out</button>
+		</div>
+		
+		
+		<script> 
+			document.getElementById("success").style.display = "none";
+			var myTargetElementBtn = document.getElementById("myBtn");
+			var sUserName, sEmail, sQuestion;
+			
+			function validateData(){
+				sUserName = document.getElementById("userName").value;
+				sEmail = document.getElementById("email").value;
+				sQuestion = document.getElementById("question").value;
+				
+				if(sUserName.length > 1 && sEmail.length > 1 && sQuestion.length > 8 ){
+					myTargetElementBtn.disabled = false;
+				}else{
+					myTargetElementBtn.disabled = true;
+				}	
+			}
+			
+			function authenticateUser(){
+				document.getElementById("questionnaire").style.display = "none";
+				document.getElementById("success").style.display = "block";
+				
+				var sMessage = "Thank you for issuing a request " + sUserName + ", someone on our team should respond to your question shortly.";
+				document.getElementById("message").innerHTML = sMessage;
+			}
+			
+			function logout(){
+				document.getElementById("questionnaire").style.display = "block";
+				document.getElementById("success").style.display = "none";
+				document.getElementById("userName").value = "";
+			}
+		</script>
+	  
+	<br>
+
+	<footer class="footer">
+		<section class="d-flex justify-content-center justify-content-lg-between p-4 border-bottom">
+			<div class="me-5 d-none d-lg-block">
+			  <span>Copyright all rights reserved © ®</span>
+			</div>
+		</section>
+	</footer>
+  </body>
+
+</html>
+
+
+
